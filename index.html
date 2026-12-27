@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Febre dos Achados · os achados dos vídeos</title>
+  <meta name="description" content="Os achados que aparecem nos vídeos do @febre.dosachados, todos num lugar só. Procure, escolha e compre na loja.">
+  <meta name="theme-color" content="#0d0807">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon-180.png">
+  <link rel="preload" href="assets/fontes/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 2.5c.6 3.2-1.6 4.9-3.2 6.9C7.3 11.2 6 13 6 15.6 6 19 8.7 21.5 12 21.5s6-2.5 6-5.9c0-2.6-1.3-4.6-2.7-6.2-.2 1.6-.9 2.7-2 3.3.4-3.6-.2-7.3-1.3-10.2z" fill="currentColor"/><path d="M12 21.5c-1.9 0-3.3-1.4-3.3-3.2 0-1.6 1-2.6 2-3.6.4 1 1 1.6 1.8 1.9-.1-1.2.2-2.4.9-3.3 1.2 1.3 1.9 2.8 1.9 4.6 0 2-1.4 3.6-3.3 3.6z" fill="#FFB300"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <canvas id="brasas" aria-hidden="true"></canvas>
+
+  <header class="topo">
+    <a class="marca" href="./" aria-label="Febre dos Achados, início">
+      <span class="logo">
+        <!-- símbolo-fogo (assets/logo) com a chama vazada tremulando; SMIL para funcionar dentro da máscara em todo navegador -->
+        <svg id="simbolo" viewBox="345 205 390 390" aria-hidden="true">
+          <defs>
+            <linearGradient id="fogo-topo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB300"/><stop offset=".5" stop-color="#FF5A00"/><stop offset="1" stop-color="#D81B00"/></linearGradient>
+            <mask id="m-topo" maskUnits="userSpaceOnUse" x="345" y="205" width="390" height="390">
+              <path d="M462 300C462 210 618 210 618 300" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+              <rect x="380" y="290" width="320" height="290" rx="38" fill="#fff"/>
+              <g transform="translate(540 562)"><g>
+                <animateTransform attributeName="transform" type="scale" values="1 1;.96 1.05;1.03 .97;.98 1.04;1 1" dur="1.7s" repeatCount="indefinite"/>
+                <animateTransform attributeName="transform" type="skewX" values="0;-2;1.5;-1;0" dur="1.7s" repeatCount="indefinite" additive="sum"/>
+                <path transform="translate(-540 -562)" d="M540 318C606 388 648 432 618 506C602 546 570 562 540 562C500 562 464 540 458 498C452 454 486 426 498 392C510 424 524 438 536 440C530 400 518 360 540 318Z" fill="#000"/>
+              </g></g>
+              <g transform="translate(540 550)"><g>
+                <animateTransform attributeName="transform" type="scale" values="1 1;1.03 .95;.96 1.06;1 1" dur="1.1s" repeatCount="indefinite"/>
+                <path transform="translate(-540 -550)" d="M542 430C574 466 590 494 576 524C568 542 556 550 540 550C520 550 504 538 502 518C500 496 516 484 522 466C530 484 538 488 544 488C540 470 534 452 542 430Z" fill="#fff"/>
+              </g></g>
+            </mask>
+          </defs>
+          <rect x="345" y="205" width="390" height="390" fill="url(#fogo-topo)" mask="url(#m-topo)"/>
+        </svg>
+      </span>
+      <span class="lock" role="heading" aria-level="1"><span class="l1">Febre</span><span class="l2">dos achados</span></span>
+    </a>
+    <p class="frase">Viu no vídeo? O achado tá aqui.</p>
+  </header>
+
+  <div class="barra">
+    <div class="barra-dentro">
+      <label class="busca">
+        <span class="sr">Procurar um achado</span>
+        <svg aria-hidden="true"><use href="#i-lupa"/></svg>
+        <input id="q" type="search" placeholder="Procurar um achado" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="filtros" id="filtros" role="toolbar" aria-label="Filtrar por categoria e loja"></div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <section class="febre" id="febre" aria-labelledby="t-febre">
+      <h2 id="t-febre" class="titulo"><svg aria-hidden="true"><use href="#i-fogo"/></svg>Em febre</h2>
+      <div class="febre-lista" id="febre-lista"></div>
+    </section>
+
+    <section aria-labelledby="t-lista">
+      <h2 id="t-lista" class="titulo">Todos os achados <span class="conta" id="conta"></span></h2>
+      <p class="sr" id="anuncio" aria-live="polite"></p>
+      <div class="grade" id="lista"></div>
+      <div class="vazio" id="vazio" hidden>
+        <p class="vazio-titulo">Nada por aqui ainda</p>
+        <p>Tente outra palavra ou veja por categoria:</p>
+        <div class="vazio-cats" id="vazio-cats"></div>
+      </div>
+    </section>
+    <noscript><p class="vazio">Ative o JavaScript para ver os achados, ou veja no perfil <a href="https://www.tiktok.com/@febre.dosachados">@febre.dosachados</a>.</p></noscript>
+  </main>
+
+  <dialog id="detalhe" aria-labelledby="d-nome">
+    <div class="d-topo">
+      <button class="fechar" id="fechar" type="button"><svg aria-hidden="true"><use href="#i-x"/></svg>Voltar</button>
+    </div>
+    <div id="d-corpo"></div>
+  </dialog>
+
+  <footer class="rodape">
+    <a class="perfil" href="https://www.tiktok.com/@febre.dosachados">Ver os vídeos no TikTok <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+    <p>Links de afiliado: a Febre pode receber comissão pelas compras, sem custo a mais para você.</p>
+    <p>Vídeos e imagens feitos com IA a partir das fotos da loja.</p>
+  </footer>
+
+  <script src="produtos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
