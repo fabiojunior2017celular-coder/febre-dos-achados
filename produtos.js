@@ -18,7 +18,7 @@ window.PRODUTOS = [
       "Rosqueia no bocal E27",
       "Controle remoto com 3 tons de luz e 3 velocidades"
     ],
-    link: "[INSERIR LINK AFILIADO]",
+    link: "https://vt.tiktok.com/ZS9m2swbVdyG2-e8BZD/",
     video: "midia/ventilador.mp4",
     capa: "midia/ventilador-capa.jpg"
   },
@@ -33,7 +33,7 @@ window.PRODUTOS = [
       "Amolece gordura e solta a sujeira do rejunte",
       "Vem com 6 acessórios"
     ],
-    link: "[INSERIR LINK AFILIADO]",
+    link: "https://vt.tiktok.com/ZS9m2GJJ6DCPD-pVLUE/",
     video: "midia/limpadora.mp4",
     capa: "midia/limpadora-capa.jpg"
   }
