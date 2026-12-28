@@ -8,6 +8,36 @@
 // Fatos só da loja ou das peças aprovadas. Nada de preço: muda todo dia.
 window.PRODUTOS = [
   {
+    id: "mop",
+    nome: "Mop Spray 3 em 1",
+    categoria: "Limpeza",
+    loja: "tiktok-shop",
+    destaque: true,
+    destaques: [
+      "Reservatório de 380 ml no próprio cabo",
+      "Gatilho que borrifa só o que precisa",
+      "Borrifa, limpa e seca, sem balde"
+    ],
+    link: "[INSERIR LINK AFILIADO]",
+    video: "midia/mop-spray.mp4",
+    capa: "midia/mop-spray-capa.jpg"
+  },
+  {
+    id: "copotermico",
+    nome: "Kit 2 Copos Térmicos Inox",
+    categoria: "Cozinha",
+    loja: "tiktok-shop",
+    destaque: true,
+    destaques: [
+      "Gelado por até 24 h, quente por até 12 h",
+      "Copos de 1200 ml e 600 ml",
+      "Canudo de inox, capinha e escovinha"
+    ],
+    link: "[INSERIR LINK AFILIADO]",
+    video: "midia/copo-termico.mp4",
+    capa: "midia/copo-termico-capa.jpg"
+  },
+  {
     id: "ventilador",
     nome: "Ventilador Lâmpada E27",
     categoria: "Casa",
