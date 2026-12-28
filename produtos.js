@@ -18,7 +18,7 @@ window.PRODUTOS = [
       "Gatilho que borrifa só o que precisa",
       "Borrifa, limpa e seca, sem balde"
     ],
-    link: "[INSERIR LINK AFILIADO]",
+    link: "https://vt.tiktok.com/ZS9mhPNkaofSS-EQa85/",
     video: "midia/mop-spray.mp4",
     capa: "midia/mop-spray-capa.jpg"
   },
@@ -33,7 +33,7 @@ window.PRODUTOS = [
       "Copos de 1200 ml e 600 ml",
       "Canudo de inox, capinha e escovinha"
     ],
-    link: "[INSERIR LINK AFILIADO]",
+    link: "https://vt.tiktok.com/ZS9mhPdp6BbfC-3Crqz/",
     video: "midia/copo-termico.mp4",
     capa: "midia/copo-termico-capa.jpg"
   },
